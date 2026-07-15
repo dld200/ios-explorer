@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Page Traversal Request",
+  "type": "object",
+  "required": ["protocol_version", "request_id", "request_type", "session_id", "payload"],
+  "properties": {
+    "protocol_version": { "const": 6 },
+    "request_id": { "type": "string" },
+    "request_type": { "const": "page_step" },
+    "session_id": { "type": "string" },
+    "error": { "type": ["string", "null"] },
+    "payload": {
+      "type": "object",
+      "required": ["screenshot", "element_tree", "known_pages", "last_actions"],
+      "properties": {
+        "screenshot": { "type": "string" },
+        "element_tree": { "$ref": "#/definitions/tree_node" },
+        "known_pages": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/known_page" }
+        },
+        "last_actions": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "tree_node": {
+      "type": "object",
+      "required": ["tag"],
+      "properties": {
+        "tag": { "type": "string" },
+        "text": { "type": "string" },
+        "id": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "selected": { "type": "boolean" },
+        "children": { "type": "array", "items": { "$ref": "#/definitions/tree_node" } }
+      },
+      "additionalProperties": false
+    },
+    "known_page": {
+      "type": "object",
+      "required": ["page_id", "page_name", "description", "progress"],
+      "properties": {
+        "page_id": { "type": "string" },
+        "page_name": { "type": "string" },
+        "description": { "type": "string" },
+        "representative_screenshot": { "type": ["string", "null"] },
+        "progress": {
+          "type": "object",
+          "required": ["attempted_actions"],
+          "properties": {
+            "attempted_actions": { "type": "array", "items": { "type": "object" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

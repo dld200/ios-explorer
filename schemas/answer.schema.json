@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Page Traversal Answer",
+  "type": "object",
+  "required": ["protocol_version", "request_id", "answer_type", "payload"],
+  "properties": {
+    "protocol_version": { "const": 6 },
+    "request_id": { "type": "string" },
+    "answer_type": { "const": "page_step" },
+    "payload": {
+      "type": "object",
+      "required": ["page", "known", "decision", "actions", "stop_reason"],
+      "properties": {
+        "page": { "$ref": "#/definitions/page" },
+        "known": { "type": "string", "minLength": 1 },
+        "decision": { "enum": ["act", "finish"] },
+        "actions": { "type": "array", "items": { "$ref": "#/definitions/action" } },
+        "stop_reason": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "page": {
+      "type": "object",
+      "required": ["is_known", "page_id", "page_name", "description"],
+      "properties": {
+        "is_known": { "type": "boolean" },
+        "page_id": { "type": ["string", "null"] },
+        "page_name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": ["type", "locator", "text", "target_locator", "reason", "goal"],
+      "properties": {
+        "type": {
+          "enum": ["tap", "input", "long_press", "swipe_left", "swipe_right", "swipe_up", "swipe_down", "drag"]
+        },
+        "locator": { "type": "string", "minLength": 1 },
+        "text": { "type": ["string", "null"] },
+        "target_locator": { "type": ["string", "null"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "goal": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}
